@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<title>H:ON — 김환석 · Always On</title>
+<meta name="description" content="H:ON은 김환석의 독립 퍼스널 브랜드입니다. AI 영상 편집, 철도 관제, 주식 대시보드, 자동매매까지 실제로 작동하는 것을 만듭니다.">
+<meta property="og:title" content="H:ON — Always On">
+<meta property="og:description" content="One identity. Infinite possibilities.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090909'/%3E%3Ccircle cx='50' cy='34' r='8' fill='%23C2C5CA'/%3E%3Ccircle cx='50' cy='66' r='8' fill='%23C2C5CA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/* H:ON site v2 — DESIGN.md v1.0 */
+:root{
+  color-scheme:dark;
+  --black:#090909;--panel:#242424;--line:#292929;--silver:#C2C5CA;--white:#F5F5F3;--blue:#192638;
+  --muted:#A3A6AB;
+  --sans:'Manrope','Pretendard',sans-serif;--mono:'DM Mono',monospace;--kr:'Pretendard','Manrope',sans-serif;
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --fast:180ms;--std:240ms;--slow:300ms;--ease:cubic-bezier(.2,.7,.2,1);
+  --header:76px;--pad:max(7vw,24px);--max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--header) + 16px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overflow-x:hidden}
+html:lang(ko) body{font-family:var(--kr);word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h3{text-wrap:balance}p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+html:lang(ko) .mono.kr,html:lang(ko) .mono .kr{font-family:var(--kr);letter-spacing:.02em;font-size:13px;text-transform:none}
+.wrap{width:100%;max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.silver{color:var(--silver)}
+.muted{color:var(--muted)}
+
+.skip-link{position:absolute;left:var(--s4);top:-100px;z-index:60;padding:14px var(--s4);background:var(--white);color:var(--black);font:500 13px var(--kr)}
+.skip-link:focus{top:var(--s4)}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:40;height:var(--header);background:var(--black);border-bottom:1px solid var(--line)}
+.site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s5)}
+.wordmark{font-family:var(--sans);font-weight:500;font-size:22px;letter-spacing:.14em;display:inline-flex;align-items:center;min-height:44px}
+.wordmark .c{color:var(--silver);padding:0 .03em}
+.nav{display:flex;gap:clamp(4px,1.6vw,24px)}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--muted);transition:color var(--fast) var(--ease)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--white)}
+.header-actions{display:flex;align-items:center;gap:var(--s3)}
+.lang-toggle,.menu-toggle{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;color:var(--silver)}
+.lang-toggle:hover{color:var(--white)}
+.menu-toggle{display:none}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - var(--header));display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:0 var(--s7);padding-top:var(--s8);padding-bottom:var(--s6)}
+.hero-kicker{grid-column:1/-1;display:flex;align-items:center;gap:var(--s3);color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--silver);flex:none}
+.hero-main{align-self:center;padding:var(--s8) 0}
+.hero h1{font-family:var(--sans);font-weight:300;font-size:clamp(72px,13.4vw,212px);line-height:.84;letter-spacing:-.06em;margin-left:-.04em}
+.hero h1 .silver{display:block}
+.hero-lead{margin-top:var(--s6);max-width:560px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--white)}
+.hero-actions{margin-top:var(--s7);display:flex;flex-wrap:wrap;gap:var(--s4)}
+.btn{display:inline-flex;align-items:center;gap:var(--s5);min-height:48px;padding:0 22px;border:1px solid var(--silver);color:var(--white);background:transparent;transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.btn:hover{background:var(--panel)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{color:var(--white);border-color:var(--silver);background:transparent}
+.btn .arr{transition:transform var(--std) var(--ease)}
+.btn:hover .arr{transform:translate(2px,-2px)}
+.btn:hover .arr.down{transform:translateY(2px)}
+/* colon symbol */
+.symbol{align-self:center;display:grid;gap:clamp(40px,7vw,100px);justify-items:center;padding-right:2vw}
+.symbol i{display:block;width:clamp(28px,4.2vw,60px);aspect-ratio:1;border-radius:50%;background:var(--silver)}
+.hero-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.hero-facts div{padding:var(--s5) var(--s4) 0 0}
+.hero-facts dt{color:var(--muted)}
+.hero-facts dd{margin:var(--s2) 0 0;font-size:clamp(20px,2.2vw,30px);font-weight:400;letter-spacing:-.02em;font-family:var(--sans)}
+
+/* sections */
+section{scroll-margin-top:var(--header)}
+.sec{padding:var(--s10) 0;border-bottom:1px solid var(--line)}
+.sec-label{display:flex;justify-content:space-between;gap:var(--s4);color:var(--muted);padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1.3fr .7fr;gap:var(--s7);align-items:end;padding:var(--s8) 0 var(--s7)}
+.sec-head h2{font-family:var(--sans);font-weight:400;font-size:clamp(40px,5.6vw,80px);line-height:1.06;letter-spacing:-.05em}
+html:lang(ko) .sec-head h2,html:lang(ko) .statement,html:lang(ko) .contact h2{font-family:var(--kr);font-weight:500;letter-spacing:-.035em;line-height:1.18}
+.sec-head p{color:var(--muted);font-size:16px;line-height:1.75;max-width:380px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:var(--s7);padding-top:var(--s8)}
+.statement{font-family:var(--sans);font-size:clamp(30px,3.6vw,52px);line-height:1.2;letter-spacing:-.04em;font-weight:400}
+.about-text p{font-size:17px;line-height:1.85;margin-bottom:var(--s5)}
+.about-text p.muted{font-size:16px}
+.principles{margin-top:var(--s8);display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.principles li{list-style:none;padding:var(--s5) var(--s4) 0 0}
+.principles b{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--silver)}
+.principles span{display:block;margin-top:var(--s3);font-size:15px;line-height:1.65;color:var(--muted)}
+.principles ul,ul.principles{padding:0;margin-left:0}
+
+/* projects */
+.projects-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.project{display:grid;grid-template-columns:72px 1.1fr 1fr 180px;gap:var(--s5);padding:var(--s6) 0;border-bottom:1px solid var(--line);align-items:start;transition:background var(--fast) var(--ease)}
+.project:hover{background:#0f0f0f}
+.p-no{color:var(--muted);padding-top:8px}
+.p-title h3{font-family:var(--sans);font-weight:400;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;line-height:1.2}
+html:lang(ko) .p-title h3{font-family:var(--kr);font-weight:500;letter-spacing:-.02em}
+.p-title .p-kind{margin-top:var(--s2);color:var(--muted)}
+.p-body p{font-size:16px;line-height:1.75}
+.p-body .stack{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font:12px var(--mono);letter-spacing:.06em;color:var(--silver);border:1px solid var(--line);padding:4px 8px}
+.p-meta{display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start}
+.p-meta .status{color:var(--muted)}
+.p-link{display:inline-flex;align-items:center;gap:var(--s3);min-height:44px;color:var(--white);border-bottom:1px solid var(--muted);transition:border-color var(--fast) var(--ease)}
+.p-link:hover{border-color:var(--white)}
+.p-link .arr{transition:transform var(--std) var(--ease)}
+.p-link:hover .arr{transform:translate(2px,-2px)}
+
+/* stack */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stack-cell{padding:var(--s5);border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:200px}
+.stack-cell h3{font:500 13px var(--mono);letter-spacing:.14em;color:var(--silver);text-transform:uppercase}
+.stack-cell ul{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:var(--s2)}
+.stack-cell li{font-size:17px;font-family:var(--sans)}
+.stack-cell li small{display:block;font-size:13px;color:var(--muted);font-family:var(--kr)}
+
+/* now */
+.manifesto{background:var(--panel);padding:var(--s9) 0;border-bottom:1px solid var(--line)}
+.manifesto p{font-family:var(--sans);font-size:clamp(34px,5.4vw,76px);line-height:1.12;letter-spacing:-.05em;margin-top:var(--s5)}
+html:lang(ko) .manifesto p{font-family:var(--kr);font-weight:500;letter-spacing:-.035em;line-height:1.2}
+.now-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.now-list li{display:grid;grid-template-columns:72px 1fr 1fr;gap:var(--s5);padding:var(--s5) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.now-list strong{font-weight:500;font-size:20px;letter-spacing:-.01em}
+.now-list p{color:var(--muted);font-size:16px;line-height:1.7}
+
+/* contact */
+.contact{padding:var(--s10) 0}
+.contact h2{font-family:var(--sans);font-weight:400;font-size:clamp(46px,7.6vw,108px);line-height:1.04;letter-spacing:-.055em;margin:var(--s7) 0 var(--s7)}
+.mail{display:inline-flex;align-items:center;gap:var(--s6);min-height:56px;font-size:clamp(20px,3vw,36px);letter-spacing:-.02em;border-bottom:1px solid var(--muted);padding-bottom:var(--s3);transition:border-color var(--fast) var(--ease);overflow-wrap:anywhere;font-family:var(--sans)}
+.mail:hover{border-color:var(--white)}
+.mail .arr{color:var(--silver);transition:transform var(--std) var(--ease)}
+.mail:hover .arr{transform:translate(2px,-2px)}
+.contact-note{margin-top:var(--s5);color:var(--muted);font-size:16px;max-width:520px}
+.links{margin-top:var(--s7);display:flex;flex-wrap:wrap;gap:var(--s3)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line)}
+.site-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-top:var(--s5);padding-bottom:var(--s5);color:var(--muted)}
+.site-footer .wordmark{font-size:18px;color:var(--white)}
+.to-top{display:inline-flex;align-items:center;min-height:44px;transition:color var(--fast) var(--ease)}
+.to-top:hover{color:var(--white)}
+
+/* responsive */
+@media (max-width:1024px){
+  .project{grid-template-columns:56px 1fr 1fr}
+  .p-meta{grid-column:2/-1;flex-direction:row;align-items:center;gap:var(--s5)}
+  .principles{grid-template-columns:repeat(3,1fr);row-gap:var(--s5)}
+  .stack-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  :root{--header:64px;--pad:24px}
+  .nav{display:none;position:absolute;top:var(--header);left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line);padding:var(--s2) var(--pad) var(--s4)}
+  .nav.open{display:flex}
+  .nav a{min-height:52px;padding:0;border-bottom:1px solid var(--line);font-size:15px}
+  .nav a:last-child{border-bottom:0}
+  .menu-toggle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .menu-toggle i{display:block;width:20px;height:1px;background:var(--white);transition:transform var(--std) var(--ease)}
+  .menu-toggle[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .hero .wrap{grid-template-columns:1fr;padding-top:var(--s6)}
+  .symbol{display:none}
+  .hero-main{padding:var(--s7) 0}
+  .hero h1{font-size:clamp(64px,21vw,120px)}
+  .hero-actions .btn{flex:1 1 100%;justify-content:space-between}
+  .hero-facts{grid-template-columns:repeat(2,1fr)}
+  .hero-facts div{padding-bottom:var(--s4)}
+  .sec{padding:var(--s9) 0}
+  .sec-head,.about-grid{grid-template-columns:1fr;gap:var(--s5)}
+  .sec-head{padding:var(--s7) 0 var(--s6)}
+  .principles{grid-template-columns:1fr 1fr}
+  .project{grid-template-columns:1fr;gap:var(--s4);padding:var(--s5) 0}
+  .p-no{padding-top:0}
+  .p-meta{grid-column:auto;flex-wrap:wrap}
+  .stack-grid{grid-template-columns:1fr}
+  .stack-cell{min-height:0}
+  .now-list li{grid-template-columns:1fr;gap:var(--s2)}
+  .manifesto{padding:var(--s8) 0}
+  .contact{padding:var(--s9) 0}
+  .mail{gap:var(--s4)}
+  .site-footer .wrap{flex-wrap:wrap}
+}
+
+/* motion: first screen only */
+@media (prefers-reduced-motion:no-preference){
+  .hero-kicker,.hero-main,.symbol{animation:rise 600ms var(--ease) both}
+  .hero-main{animation-delay:80ms}
+  .symbol{animation-delay:200ms}
+  .symbol i:last-child{animation:on 300ms var(--ease) 700ms both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes on{from{opacity:.15}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-ko="본문으로 건너뛰기" data-en="Skip to content">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="H:ON 처음으로" translate="no">H<span class="c">:</span>ON</a>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a class="mono kr" href="#about" data-ko="소개" data-en="About">소개</a>
+      <a class="mono kr" href="#projects" data-ko="프로젝트" data-en="Projects">프로젝트</a>
+      <a class="mono kr" href="#stack" data-ko="기술" data-en="Stack">기술</a>
+      <a class="mono kr" href="#now" data-ko="지금" data-en="Now">지금</a>
+      <a class="mono kr" href="#contact" data-ko="연락" data-en="Contact">연락</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-toggle mono" type="button" lang="en" aria-label="View in English">EN</button>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-kicker mono kr"><span class="dot" aria-hidden="true"></span><span data-ko="김환석 · 독립 퍼스널 브랜드" data-en="Hwanseok Kim · Independent personal brand">김환석 · 독립 퍼스널 브랜드</span></div>
+      <div class="hero-main">
+        <h1 translate="no">ALWAYS <span class="silver">ON.</span></h1>
+        <p class="hero-lead" data-ko="AI 영상 편집기부터 철도 관제 플랫폼, 주식 대시보드, 자동매매 봇까지. 하나의 분야에 머물지 않고, 실제로 작동하는 것을 만듭니다." data-en="From an AI video editor to a rail control platform, a stock dashboard and a trading bot. Not one lane — just things that actually run.">AI 영상 편집기부터 철도 관제 플랫폼, 주식 대시보드, 자동매매 봇까지. 하나의 분야에 머물지 않고, 실제로 작동하는 것을 만듭니다.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects"><span data-ko="프로젝트 보기" data-en="See the projects">프로젝트 보기</span><span class="arr down" aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#contact"><span data-ko="연락하기" data-en="Get in touch">연락하기</span><span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="symbol" aria-hidden="true"><i></i><i></i></div>
+      <dl class="hero-facts">
+        <div><dt class="mono kr" data-ko="만든 프로젝트" data-en="Projects built">만든 프로젝트</dt><dd>7</dd></div>
+        <div><dt class="mono kr" data-ko="클라우드 배포" data-en="Deployed live">클라우드 배포</dt><dd>2</dd></div>
+        <div><dt class="mono kr" data-ko="기반" data-en="Based in">기반</dt><dd data-ko="서울" data-en="Seoul">서울</dd></div>
+        <div><dt class="mono kr" data-ko="시작" data-en="Since">시작</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-label mono"><span>01 / About</span><span class="kr" data-ko="정의 너머" data-en="Beyond definitions">정의 너머</span></div>
+      <div class="about-grid">
+        <p class="statement" data-ko="직함이 아니라<br><span class='silver'>만든 것으로 말합니다.</span>" data-en="Not defined by a title.<br><span class='silver'>Defined by what gets built.</span>">직함이 아니라<br><span class="silver">만든 것으로 말합니다.</span></p>
+        <div class="about-text">
+          <p data-ko="H:ON은 김환석의 개인 브랜드입니다. 기업맞춤형 AI+X 융복합 인재 양성 과정에서 시작해, 웹 서비스와 AI 모델, 자동화 도구를 직접 설계하고 배포해 왔습니다." data-en="H:ON is the personal brand of Hwanseok Kim. Starting in an AI+X industry training program, he has designed and shipped web services, AI models and automation tools.">H:ON은 김환석의 개인 브랜드입니다. 기업맞춤형 AI+X 융복합 인재 양성 과정에서 시작해, 웹 서비스와 AI 모델, 자동화 도구를 직접 설계하고 배포해 왔습니다.</p>
+          <p class="muted" data-ko="잘하는 척보다 계속 탐색하고 실제로 만드는 쪽을 택합니다. 결과는 역할과 숫자로 보여줍니다." data-en="Exploring and building beats claiming. Results are shown as roles and numbers.">잘하는 척보다 계속 탐색하고 실제로 만드는 쪽을 택합니다. 결과는 역할과 숫자로 보여줍니다.</p>
+        </div>
+      </div>
+      <ul class="principles">
+        <li><b>Curiosity</b><span data-ko="익숙한 분야 밖으로 나가 질문합니다." data-en="Step outside the familiar and ask.">익숙한 분야 밖으로 나가 질문합니다.</span></li>
+        <li><b>Execution</b><span data-ko="아이디어를 실제 결과로 바꿉니다." data-en="Turn ideas into working results.">아이디어를 실제 결과로 바꿉니다.</span></li>
+        <li><b>Independence</b><span data-ko="유행보다 스스로의 기준으로 판단합니다." data-en="Judge by my own standard, not trends.">유행보다 스스로의 기준으로 판단합니다.</span></li>
+        <li><b>Evolution</b><span data-ko="배운 것을 반영해 계속 바꿉니다." data-en="Keep changing with what I learn.">배운 것을 반영해 계속 바꿉니다.</span></li>
+        <li><b>Integrity</b><span data-ko="성과를 과장하지 않고 사실로 말합니다." data-en="State results as facts, not hype.">성과를 과장하지 않고 사실로 말합니다.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 PROJECTS -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sec-label mono"><span>02 / Projects</span><span class="kr" data-ko="아이디어를 현실로" data-en="Ideas into reality">아이디어를 현실로</span></div>
+      <div class="sec-head">
+        <h2 data-ko="직접 만든<br><span class='silver'>프로젝트 7개.</span>" data-en="Seven projects,<br><span class='silver'>built by hand.</span>">직접 만든<br><span class="silver">프로젝트 7개.</span></h2>
+        <p data-ko="팀 프로젝트는 맡은 역할을, 개인 프로젝트는 지금 상태를 함께 적었습니다." data-en="Team projects list my role; solo projects list their current state.">팀 프로젝트는 맡은 역할을, 개인 프로젝트는 지금 상태를 함께 적었습니다.</p>
+      </div>
+      <ol class="projects-list">
+        <li class="project">
+          <span class="p-no mono">01</span>
+          <div class="p-title"><h3 translate="no">FlowShorts OS</h3><p class="p-kind mono kr" data-ko="AI 영상 편집 웹앱 · 개인" data-en="AI video editing web app · Solo">AI 영상 편집 웹앱 · 개인</p></div>
+          <div class="p-body"><p data-ko="글을 붙여넣으면 대본·장면·음성·자막을 만들어 쇼츠로 렌더링하는 편집기. 타임라인 편집과 AI 채팅 명령을 함께 씁니다. 백엔드 테스트 720개를 통과했습니다." data-en="Paste text and it writes the script, scenes, voice and subtitles, then renders a Short. Timeline editing plus AI chat commands. 720 backend tests passing.">글을 붙여넣으면 대본·장면·음성·자막을 만들어 쇼츠로 렌더링하는 편집기. 타임라인 편집과 AI 채팅 명령을 함께 씁니다. 백엔드 테스트 720개를 통과했습니다.</p>
+            <div class="stack"><span>FastAPI</span><span>React</span><span>Vite</span><span>FFmpeg</span><span>OpenAI</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="개발 중" data-en="In progress">개발 중</span><a class="p-link" href="https://github.com/t01040588614-source/flow-ai-shorts-portfolio" target="_blank" rel="noopener"><span data-ko="포트폴리오" data-en="Portfolio">포트폴리오</span><span class="arr" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="project">
+          <span class="p-no mono">02</span>
+          <div class="p-title"><h3 translate="no">SCMAGLEV</h3><p class="p-kind mono kr" data-ko="무인운행 철도 플랫폼 · 팀 Two Fools" data-en="Driverless rail platform · Team Two Fools">무인운행 철도 플랫폼 · 팀 Two Fools</p></div>
+          <div class="p-body"><p data-ko="승객 예매와 관제센터를 하나로 묶은 철도 서비스. 실시간 열차 위치, 이벤트 로그, RandomForest와 LSTM을 합친 혼잡 예측을 넣었습니다. REST 라우트 63개, 테스트 51개." data-en="Passenger booking and a control centre in one rail service: live train positions, event logs and a RandomForest + LSTM congestion model. 63 REST routes, 51 tests.">승객 예매와 관제센터를 하나로 묶은 철도 서비스. 실시간 열차 위치, 이벤트 로그, RandomForest와 LSTM을 합친 혼잡 예측을 넣었습니다. REST 라우트 63개, 테스트 51개.</p>
+            <div class="stack"><span>Flask</span><span>Socket.IO</span><span>SQLAlchemy</span><span>PyTorch</span><span>scikit-learn</span><span>Docker</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="배포 완료" data-en="Live">배포 완료</span><a class="p-link" href="https://scmaglev.onrender.com/" target="_blank" rel="noopener"><span data-ko="사이트" data-en="Live site">사이트</span><span class="arr" aria-hidden="true">↗</span></a><a class="p-link" href="https://github.com/t01040588614-source/TwoFool" target="_blank" rel="noopener"><span translate="no">GitHub</span><span class="arr" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="project">
+          <span class="p-no mono">03</span>
+          <div class="p-title"><h3 translate="no">MarketLens</h3><p class="p-kind mono kr" data-ko="한국·미국 주식 대시보드 · 2인 팀" data-en="KR · US stock dashboard · Team of 2">한국·미국 주식 대시보드 · 2인 팀</p></div>
+          <div class="p-body"><p data-ko="한국과 미국 주식을 한 화면에서 보는 대시보드 웹. 2인 팀으로 만들어 Docker로 배포했습니다." data-en="One dashboard for Korean and US stocks. Built as a team of two and deployed with Docker.">한국과 미국 주식을 한 화면에서 보는 대시보드 웹. 2인 팀으로 만들어 Docker로 배포했습니다.</p>
+            <div class="stack"><span>Python</span><span>Docker</span><span>Render</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="배포 완료" data-en="Live">배포 완료</span><a class="p-link" href="https://marketlens-web-bn64.onrender.com/" target="_blank" rel="noopener"><span data-ko="사이트" data-en="Live site">사이트</span><span class="arr" aria-hidden="true">↗</span></a><a class="p-link" href="https://github.com/t01040588614-source/marketlens" target="_blank" rel="noopener"><span translate="no">GitHub</span><span class="arr" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="project">
+          <span class="p-no mono">04</span>
+          <div class="p-title"><h3 data-ko="뉴스 + 자동매매 봇" data-en="News + trading bot">뉴스 + 자동매매 봇</h3><p class="p-kind mono kr" data-ko="자동화 · 개인" data-en="Automation · Solo">자동화 · 개인</p></div>
+          <div class="p-body"><p data-ko="국내외 뉴스를 요약해 텔레그램으로 보내고, 한국·미국 주식과 코인을 규칙에 따라 매매합니다. 수수료·세금 반영, 백테스트, 다운 감지 후 자동 재시작까지 갖췄습니다." data-en="Summarises domestic and global news to Telegram and trades Korean, US stocks and crypto by rules — with fees and tax, backtesting and auto-restart on failure.">국내외 뉴스를 요약해 텔레그램으로 보내고, 한국·미국 주식과 코인을 규칙에 따라 매매합니다. 수수료·세금 반영, 백테스트, 다운 감지 후 자동 재시작까지 갖췄습니다.</p>
+            <div class="stack"><span>Python</span><span>KIS API</span><span>Alpaca</span><span>Upbit</span><span>Telegram</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="비공개 운영" data-en="Private">비공개 운영</span></div>
+        </li>
+        <li class="project">
+          <span class="p-no mono">05</span>
+          <div class="p-title"><h3 data-ko="소셜 커머스 자동화" data-en="Social commerce automation">소셜 커머스 자동화</h3><p class="p-kind mono kr" data-ko="1인 커머스 백엔드 · 개인" data-en="Solo commerce backend · Solo">1인 커머스 백엔드 · 개인</p></div>
+          <div class="p-body"><p data-ko="도매처 상품을 모아 쇼핑몰에 올리고, 주문 승인과 발주, 인스타·틱톡 업로드까지 이어지는 1인 운영 시스템. 도매처 API 연결을 마쳤습니다." data-en="A one-person store system: source products, list them, approve and place orders, and post to Instagram and TikTok. Supplier API is connected.">도매처 상품을 모아 쇼핑몰에 올리고, 주문 승인과 발주, 인스타·틱톡 업로드까지 이어지는 1인 운영 시스템. 도매처 API 연결을 마쳤습니다.</p>
+            <div class="stack"><span>Python</span><span>CJ API</span><span>Shopify</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="개발 중" data-en="In progress">개발 중</span></div>
+        </li>
+        <li class="project">
+          <span class="p-no mono">06</span>
+          <div class="p-title"><h3 data-ko="아지트" data-en="Ajiteu">아지트</h3><p class="p-kind mono kr" data-ko="SNS · 팀 리더 · 2주" data-en="Social network · Team lead · 2 weeks">SNS · 팀 리더 · 2주</p></div>
+          <div class="p-body"><p data-ko="사진·영상·짧은 글을 올리고 좋아요·댓글·팔로우·트렌드를 보는 SNS. 리더로 전체 구조와 Git 병합, 통합, QA, 발표를 맡았습니다." data-en="Post photos, videos and short notes; like, comment, follow and see trends. As lead I owned the structure, Git merges, integration, QA and the presentation.">사진·영상·짧은 글을 올리고 좋아요·댓글·팔로우·트렌드를 보는 SNS. 리더로 전체 구조와 Git 병합, 통합, QA, 발표를 맡았습니다.</p>
+            <div class="stack"><span>Flask</span><span>Git</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="완료 · 2026" data-en="Done · 2026">완료 · 2026</span><a class="p-link" href="https://github.com/t01040588614-source/Ajiteu" target="_blank" rel="noopener"><span translate="no">GitHub</span><span class="arr" aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="project">
+          <span class="p-no mono">07</span>
+          <div class="p-title"><h3 data-ko="별의 조각: 일식의 전설" data-en="Star Shard: Legend of the Eclipse">별의 조각: 일식의 전설</h3><p class="p-kind mono kr" data-ko="픽셀 RPG · 개인" data-en="Pixel RPG · Solo">픽셀 RPG · 개인</p></div>
+          <div class="p-body"><p data-ko="챕터 5개, 챕터당 약 20분 분량의 2D 픽셀 RPG. 브라우저 하나로 돌아가는 HTML 게임으로, 스토어 출시를 준비하고 있습니다." data-en="A 2D pixel RPG in five chapters of about 20 minutes each. Runs as a single HTML game in the browser; a store release is being prepared.">챕터 5개, 챕터당 약 20분 분량의 2D 픽셀 RPG. 브라우저 하나로 돌아가는 HTML 게임으로, 스토어 출시를 준비하고 있습니다.</p>
+            <div class="stack"><span>HTML</span><span>JavaScript</span></div></div>
+          <div class="p-meta"><span class="status mono kr" data-ko="출시 준비" data-en="Pre-release">출시 준비</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 STACK -->
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="sec-label mono"><span>03 / Stack</span><span class="kr" data-ko="실제로 쓴 도구" data-en="Tools actually used">실제로 쓴 도구</span></div>
+      <div class="sec-head">
+        <h2 data-ko="여러 분야,<br><span class='silver'>하나의 방식.</span>" data-en="Many fields,<br><span class='silver'>one way of working.</span>">여러 분야,<br><span class="silver">하나의 방식.</span></h2>
+        <p data-ko="위 프로젝트에서 직접 써 본 것만 적었습니다." data-en="Only what the projects above actually use.">위 프로젝트에서 직접 써 본 것만 적었습니다.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-cell"><h3>Backend</h3><ul><li>Python</li><li>FastAPI</li><li>Flask · Socket.IO</li><li>SQLAlchemy</li></ul></div>
+        <div class="stack-cell"><h3>Frontend</h3><ul><li>React</li><li>Vite</li><li>HTML · CSS · JS</li></ul></div>
+        <div class="stack-cell"><h3>AI · Data</h3><ul><li>PyTorch <small data-ko="LSTM 혼잡 예측" data-en="LSTM congestion model">LSTM 혼잡 예측</small></li><li>scikit-learn <small data-ko="RandomForest" data-en="RandomForest">RandomForest</small></li><li>OpenAI · Claude API</li><li>pandas · NumPy</li></ul></div>
+        <div class="stack-cell"><h3>Ship</h3><ul><li>Docker</li><li>Render</li><li>Git · GitHub</li><li>FFmpeg</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <div class="manifesto">
+    <div class="wrap">
+      <span class="mono" translate="no">The H:ON mindset</span>
+      <p data-ko="직함에 제한되지 않고,<br><span class='silver'>가능성으로 정의된다.</span>" data-en="Not limited by titles.<br><span class='silver'>Defined by possibilities.</span>">직함에 제한되지 않고,<br><span class="silver">가능성으로 정의된다.</span></p>
+    </div>
+  </div>
+
+  <!-- 04 NOW -->
+  <section class="sec" id="now">
+    <div class="wrap">
+      <div class="sec-label mono"><span>04 / Now</span><span class="kr" data-ko="지금 하는 일" data-en="What I'm on now">지금 하는 일</span></div>
+      <div class="sec-head">
+        <h2 data-ko="관찰하고, 질문하고,<br><span class='silver'>계속 만든다.</span>" data-en="Observe. Question.<br><span class='silver'>Keep building.</span>">관찰하고, 질문하고,<br><span class="silver">계속 만든다.</span></h2>
+        <p data-ko="진행 중인 일을 숨기지 않고 적어 둡니다." data-en="Work in progress, written down as it is.">진행 중인 일을 숨기지 않고 적어 둡니다.</p>
+      </div>
+      <ul class="now-list">
+        <li><span class="mono">01</span><strong data-ko="FlowShorts OS 품질 올리기" data-en="Raising FlowShorts OS quality">FlowShorts OS 품질 올리기</strong><p data-ko="사람이 편집한 것 같은 결과물이 나올 때까지 출시를 미루고 다듬는 중입니다." data-en="Holding the launch until the output looks hand-edited.">사람이 편집한 것 같은 결과물이 나올 때까지 출시를 미루고 다듬는 중입니다.</p></li>
+        <li><span class="mono">02</span><strong data-ko="H:ON 브랜드와 사업 준비" data-en="Building the H:ON brand">H:ON 브랜드와 사업 준비</strong><p data-ko="브랜드 가이드와 디자인 시스템을 만들고, H:ON 이름으로 게임·편집 앱을 낼 계획을 세우고 있습니다." data-en="Brand guide and design system done; planning game and editing apps under the H:ON name.">브랜드 가이드와 디자인 시스템을 만들고, H:ON 이름으로 게임·편집 앱을 낼 계획을 세우고 있습니다.</p></li>
+        <li><span class="mono">03</span><strong data-ko="AI 엔지니어 · 프론트엔드 포지션" data-en="AI engineer · Frontend roles">AI 엔지니어 · 프론트엔드 포지션</strong><p data-ko="신입으로 함께 일할 팀을 찾고 있습니다." data-en="Looking for a team to join as a junior.">신입으로 함께 일할 팀을 찾고 있습니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-label mono"><span>05 / Contact</span><span class="kr" data-ko="다음을 향해 열려 있음" data-en="Open to what's next">다음을 향해 열려 있음</span></div>
+      <h2 data-ko="함께 만들<br><span class='silver'>다음 것을 이야기해요.</span>" data-en="Let's talk about<br><span class='silver'>what to build next.</span>">함께 만들<br><span class="silver">다음 것을 이야기해요.</span></h2>
+      <a class="mail" href="mailto:hwanseo0716@gmail.com"><span translate="no">hwanseo0716@gmail.com</span><span class="arr" aria-hidden="true">↗</span></a>
+      <p class="contact-note" data-ko="협업, 채용 제안, 프로젝트 이야기 모두 환영합니다. 메일로 보내 주세요." data-en="Collaboration, job offers or project talk — all welcome by email.">협업, 채용 제안, 프로젝트 이야기 모두 환영합니다. 메일로 보내 주세요.</p>
+      <div class="links">
+        <a class="btn ghost" href="https://github.com/t01040588614-source" target="_blank" rel="noopener"><span translate="no">GitHub</span><span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="H:ON 처음으로" translate="no">H<span class="c">:</span>ON</a>
+    <span class="mono">© 2026 H:ON · Always On.</span>
+    <a class="to-top mono kr" href="#top" data-ko="맨 위로 ↑" data-en="Back to top ↑">맨 위로 ↑</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const nav = document.querySelector('.nav');
+  const menu = document.querySelector('.menu-toggle');
+  const lang = document.querySelector('.lang-toggle');
+  let language = 'ko';
+  const t = (ko, en) => (language === 'ko' ? ko : en);
+
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? t('메뉴 닫기', 'Close menu') : t('메뉴 열기', 'Open menu'));
+  };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+  });
+
+  const apply = (next) => {
+    language = next;
+    document.documentElement.lang = next;
+    lang.textContent = next === 'ko' ? 'EN' : 'KR';
+    lang.lang = next === 'ko' ? 'en' : 'ko';
+    lang.setAttribute('aria-label', next === 'ko' ? 'View in English' : '한국어로 보기');
+    nav.setAttribute('aria-label', t('주요 메뉴', 'Main navigation'));
+    menu.setAttribute('aria-label', nav.classList.contains('open') ? t('메뉴 닫기', 'Close menu') : t('메뉴 열기', 'Open menu'));
+    document.querySelectorAll('.wordmark').forEach(w => w.setAttribute('aria-label', t('H:ON 처음으로', 'H:ON home')));
+    document.querySelectorAll('[data-ko][data-en]').forEach(el => {
+      const v = el.dataset[next];
+      if (v.includes('<')) el.innerHTML = v; else el.textContent = v;
+    });
+    try { localStorage.setItem('hon-lang', next); } catch (e) {}
+  };
+  lang.addEventListener('click', () => apply(language === 'ko' ? 'en' : 'ko'));
+  let saved = null;
+  try { saved = localStorage.getItem('hon-lang'); } catch (e) {}
+  if (saved === 'en') apply('en');
+
+  // 현재 보고 있는 섹션을 메뉴에 표시
+  const links = [...nav.querySelectorAll('a')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>
