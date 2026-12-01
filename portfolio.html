@@ -60,12 +60,12 @@ html:lang(ko) .mono.kr,html:lang(ko) .mono .kr{font-family:var(--kr);letter-spac
 .menu-toggle{display:none}
 
 /* hero */
-.hero{position:relative;min-height:calc(100svh - var(--header));display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero{position:relative;min-height:min(820px,calc(100svh - var(--header)));display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:0 var(--s7);padding-top:var(--s8);padding-bottom:var(--s6)}
 .hero-kicker{grid-column:1/-1;display:flex;align-items:center;gap:var(--s3);color:var(--muted)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--silver);flex:none}
 .hero-main{align-self:center;padding:var(--s8) 0}
-.hero h1{font-family:var(--sans);font-weight:300;font-size:clamp(72px,13.4vw,212px);line-height:.84;letter-spacing:-.06em;margin-left:-.04em}
+.hero h1{font-family:var(--kr);font-weight:500;font-size:clamp(56px,8.4vw,128px);line-height:1.04;letter-spacing:-.04em}
 .hero h1 .silver{display:block}
 .hero-lead{margin-top:var(--s6);max-width:560px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--white)}
 .hero-actions{margin-top:var(--s7);display:flex;flex-wrap:wrap;gap:var(--s4)}
@@ -216,6 +216,7 @@ html:lang(ko) .manifesto p{font-family:var(--kr);font-weight:500;letter-spacing:
   <div class="wrap">
     <a class="wordmark" href="./" aria-label="H:ON 처음으로" translate="no">H<span class="c">:</span>ON</a>
     <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a class="mono kr" href="./" data-ko="홈" data-en="Home">홈</a>
       <a class="mono kr" href="#about" data-ko="소개" data-en="About">소개</a>
       <a class="mono kr" href="#projects" data-ko="프로젝트" data-en="Projects">프로젝트</a>
       <a class="mono kr" href="#stack" data-ko="기술" data-en="Stack">기술</a>
@@ -233,9 +234,9 @@ html:lang(ko) .manifesto p{font-family:var(--kr);font-weight:500;letter-spacing:
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="wrap">
-      <div class="hero-kicker mono kr"><span class="dot" aria-hidden="true"></span><span data-ko="김환석 · 독립 퍼스널 브랜드" data-en="Hwanseok Kim · Independent personal brand">김환석 · 독립 퍼스널 브랜드</span></div>
+      <div class="hero-kicker mono kr"><span class="dot" aria-hidden="true"></span><span data-ko="김환석 · 프로젝트와 지금 하는 일" data-en="Hwanseok Kim · Projects and current work">김환석 · 프로젝트와 지금 하는 일</span></div>
       <div class="hero-main">
-        <h1 translate="no">ALWAYS <span class="silver">ON.</span></h1>
+        <h1 data-ko="직접 만든<br><span class='silver'>것들.</span>" data-en="Things I've<br><span class='silver'>built.</span>">직접 만든<br><span class="silver">것들.</span></h1>
         <p class="hero-lead" data-ko="AI 영상 편집기부터 자동매매 봇, 커머스 자동화, 픽셀 RPG까지. 하나의 분야에 머물지 않고, 실제로 작동하는 것을 만듭니다." data-en="From an AI video editor to a trading bot, commerce automation and a pixel RPG. Not one lane — just things that actually run.">AI 영상 편집기부터 자동매매 봇, 커머스 자동화, 픽셀 RPG까지. 하나의 분야에 머물지 않고, 실제로 작동하는 것을 만듭니다.</p>
         <div class="hero-actions">
           <a class="btn" href="#projects"><span data-ko="프로젝트 보기" data-en="See the projects">프로젝트 보기</span><span class="arr down" aria-hidden="true">↓</span></a>
@@ -278,7 +279,7 @@ html:lang(ko) .manifesto p{font-family:var(--kr);font-weight:500;letter-spacing:
     <div class="wrap">
       <div class="sec-label mono"><span>02 / Projects</span><span class="kr" data-ko="아이디어를 현실로" data-en="Ideas into reality">아이디어를 현실로</span></div>
       <div class="sec-head">
-        <h2 data-ko="직접 만든<br><span class='silver'>프로젝트 4개.</span>" data-en="Four projects,<br><span class='silver'>built by hand.</span>">직접 만든<br><span class="silver">프로젝트 4개.</span></h2>
+        <h2 data-ko="지금까지 만든<br><span class='silver'>프로젝트 4개.</span>" data-en="Four projects,<br><span class='silver'>built by hand.</span>">지금까지 만든<br><span class="silver">프로젝트 4개.</span></h2>
         <p data-ko="모두 혼자 설계하고 만든 프로젝트입니다. 지금 상태를 함께 적었습니다." data-en="All designed and built solo, listed with their current state.">모두 혼자 설계하고 만든 프로젝트입니다. 지금 상태를 함께 적었습니다.</p>
       </div>
       <ol class="projects-list">
