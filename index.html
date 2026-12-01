@@ -35,7 +35,8 @@ header .wrap{height:100%;display:flex;align-items:center;justify-content:space-b
 .wordmark i{font-style:normal;color:var(--silver)}
 nav{display:flex;gap:clamp(4px,1.6vw,20px)}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--muted);transition:color 180ms var(--ease)}
-nav a:hover{color:var(--white)}
+nav a:hover,nav a[aria-current="page"]{color:var(--white)}
+nav a.kr{font:500 14px var(--kr)}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
 .arc{position:absolute;border:1px solid var(--line);border-radius:50%;pointer-events:none}
@@ -60,7 +61,7 @@ nav a:hover{color:var(--white)}
 .identity h2{font-weight:400;font-size:clamp(36px,5vw,72px);letter-spacing:-.04em;line-height:1.08;margin:64px 0 48px}
 .identity h2 span{color:var(--silver)}
 .board{margin:0;border:1px solid var(--line);background:#000}
-.board img{display:block;width:100%;height:auto;aspect-ratio:1672/941}
+.board img{display:block;width:100%;height:auto;aspect-ratio:1400/788}
 .next{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
 .next p{font:400 17px var(--kr);color:var(--muted)}
 .cta.kr{font:500 15px var(--kr);letter-spacing:.02em}
@@ -93,11 +94,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="wrap">
     <a class="wordmark" href="./" aria-label="H:ON 처음으로" translate="no">H<i>:</i>ON</a>
     <nav aria-label="주요 메뉴">
-      <a class="mono" href="portfolio.html#about">About</a>
-      <a class="mono" href="portfolio.html#projects">Projects</a>
-      <a class="mono" href="portfolio.html#stack">Stack</a>
-      <a class="mono" href="portfolio.html#now">Now</a>
-      <a class="mono" href="portfolio.html#contact">Contact</a>
+      <a class="kr" href="./" aria-current="page">홈</a>
+      <a class="kr" href="portfolio.html#about">소개</a>
+      <a class="kr" href="portfolio.html#projects">프로젝트</a>
+      <a class="kr" href="portfolio.html#stack">기술</a>
+      <a class="kr" href="portfolio.html#now">지금</a>
+      <a class="kr" href="portfolio.html#contact">연락</a>
     </nav>
   </div>
 </header>
@@ -120,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="label mono"><span>Brand Identity</span><span translate="no">H:ON</span></div>
       <h2 id="id-title">하나의 정체성,<br><span>모든 접점에서.</span></h2>
       <figure class="board">
-        <img src="hon-brand-identity.webp" width="1672" height="941" loading="lazy" decoding="async" alt="H:ON 브랜드 아이덴티티 보드: H:ON 로고와 ALWAYS ON. 슬로건, 로고 변형, 색상 팔레트, 웹사이트·모바일 화면, 명함, 앱 아이콘, 후드티, 텀블러, 매장 사인 적용 예시">
+        <img src="hon-brand-identity.webp" width="1400" height="788" loading="lazy" decoding="async" alt="H:ON 브랜드 아이덴티티 보드: H:ON 로고와 ALWAYS ON. 슬로건, 로고 변형, 색상 팔레트, 웹사이트·모바일 화면, 명함, 앱 아이콘, 후드티, 텀블러, 매장 사인 적용 예시">
       </figure>
       <div class="next">
         <p>직접 만든 프로젝트와 지금 하는 일은 다음 페이지에 있어요.</p>
