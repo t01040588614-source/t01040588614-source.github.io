@@ -9,7 +9,10 @@
 <meta name="description" content="H:ON은 김환석의 개인 브랜드입니다. One name. Infinite possibilities.">
 <meta property="og:title" content="H:ON — Always On.">
 <meta property="og:description" content="One name. Infinite possibilities.">
-<meta property="og:image" content="hon-brand-identity.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://t01040588614-source.github.io/">
+<meta property="og:image" content="https://t01040588614-source.github.io/hon-brand-identity.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090909'/%3E%3Ccircle cx='50' cy='34' r='8' fill='%23C2C5CA'/%3E%3Ccircle cx='50' cy='66' r='8' fill='%23C2C5CA'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,8 +68,63 @@ nav a.kr{font:500 14px var(--kr)}
 .next{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
 .next p{font:400 17px var(--kr);color:var(--muted)}
 .cta.kr{font:500 15px var(--kr);letter-spacing:.02em}
+/* mobile menu */
+.menu-toggle{display:none;background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;color:var(--white)}
+/* shared section */
+.sec{padding:128px 0;border-top:1px solid var(--line)}
+.sec h2,.tester h2{font-weight:400;font-family:var(--kr);font-size:clamp(34px,4.6vw,64px);letter-spacing:-.035em;line-height:1.15;margin:64px 0 20px}
+.sec h2 span,.tester h2 span{color:var(--silver)}
+.lead{font:400 17px/1.75 var(--kr);color:var(--muted);max-width:560px;margin-bottom:56px}
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.product{display:flex;flex-direction:column;gap:16px;padding:32px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:340px;transition:background 180ms var(--ease)}
+.product:hover{background:#0f0f0f}
+.product .top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted)}
+.badge{font:500 12px var(--kr);color:var(--silver);border:1px solid var(--line);padding:4px 10px;white-space:nowrap}
+.badge.live{border-color:var(--silver)}
+.product h3{margin:24px 0 0;font:500 clamp(24px,2.2vw,30px)/1.25 var(--kr);letter-spacing:-.02em}
+.product .kind{font:400 14px var(--kr);color:var(--muted)}
+.product p.desc{font:400 16px/1.75 var(--kr);color:var(--white);flex:1}
+.byline{font:500 11px var(--mono);letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.byline i{font-style:normal;color:var(--silver)}
+/* roadmap */
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.road li{position:relative;padding:32px 24px 0 0}
+.road li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--black);border:1px solid var(--silver)}
+.road li.on::before{background:var(--silver)}
+.road .step{color:var(--muted)}
+.road li.on .step{color:var(--white)}
+.road strong{display:block;margin-top:14px;font:500 20px/1.35 var(--kr);letter-spacing:-.01em}
+.road p{margin-top:10px;font:400 15px/1.7 var(--kr);color:var(--muted)}
+/* tester */
+.tester{background:var(--panel);padding:96px 0;border-top:1px solid var(--line)}
+.tester-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.tester h2{margin:64px 0 0}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid #3A3D42}
+.checks li{display:grid;grid-template-columns:32px 1fr;padding:16px 0;border-bottom:1px solid #3A3D42;font:400 16px/1.6 var(--kr)}
+.checks li span{color:var(--silver);font:500 12px var(--mono);padding-top:3px}
+.tester .cta{margin-top:40px;background:var(--black)}
+.tester .cta:hover{background:#000}
+.tester .small{margin-top:16px;font:400 14px var(--kr);color:var(--muted)}
+/* follow */
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.channel{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:88px;padding:0 24px;border:1px solid var(--line);transition:border-color 180ms var(--ease),background 180ms var(--ease)}
+a.channel:hover{border-color:var(--silver);background:#0f0f0f}
+.channel b{font:500 18px var(--sans);letter-spacing:.02em}
+.channel span{font:400 13px var(--kr);color:var(--muted)}
+.channel.soon{border-style:dashed}
+.channel.soon b{color:var(--muted)}
+/* contact */
+.contact-row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.mail{display:inline-flex;align-items:center;gap:24px;min-height:56px;font:400 clamp(20px,3vw,36px) var(--sans);letter-spacing:-.02em;border-bottom:1px solid var(--muted);padding-bottom:12px;overflow-wrap:anywhere;transition:border-color 180ms var(--ease)}
+.mail:hover{border-color:var(--white)}
+.mail b{font-weight:400;color:var(--silver)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px;color:var(--muted)}
+@media (max-width:1024px) and (min-width:761px){
+  .products{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr 1fr;row-gap:32px}
+}
 @media (max-width:760px){
   :root{--header:64px}
   nav{display:none}
@@ -77,6 +135,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   .identity{padding:96px 0}
   .identity h2{margin:48px 0 32px}
   .next .cta{margin-top:0}
+  header{position:absolute}
+  nav.open{display:flex;position:absolute;top:var(--header);left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  nav.open a{min-height:52px;padding:0;border-bottom:1px solid var(--line)}
+  nav.open a:last-child{border-bottom:0}
+  .menu-toggle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .menu-toggle i{display:block;width:20px;height:1px;background:var(--white);transition:transform 240ms var(--ease)}
+  .menu-toggle[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .sec{padding:96px 0}
+  .sec h2,.tester h2{margin:48px 0 16px}
+  .lead{margin-bottom:40px}
+  .products,.channels{grid-template-columns:1fr}
+  .product{min-height:0}
+  .road{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);margin-left:4px}
+  .road li{padding:0 0 32px 28px}
+  .road li::before{top:4px;left:-5px}
+  .tester{padding:80px 0}
+  .tester-grid{grid-template-columns:1fr;gap:32px}
+  .tester .cta{width:100%;justify-content:space-between}
+  footer .wrap{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:no-preference){
   .hero .wrap>*{animation:rise 600ms var(--ease) both}
@@ -93,14 +171,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <header>
   <div class="wrap">
     <a class="wordmark" href="./" aria-label="H:ON 처음으로" translate="no">H<i>:</i>ON</a>
-    <nav aria-label="주요 메뉴">
+    <nav id="site-nav" aria-label="주요 메뉴">
       <a class="kr" href="./" aria-current="page">홈</a>
-      <a class="kr" href="portfolio.html#about">소개</a>
-      <a class="kr" href="portfolio.html#projects">프로젝트</a>
-      <a class="kr" href="portfolio.html#stack">기술</a>
-      <a class="kr" href="portfolio.html#now">지금</a>
-      <a class="kr" href="portfolio.html#contact">연락</a>
+      <a class="kr" href="#products">제품</a>
+      <a class="kr" href="#roadmap">로드맵</a>
+      <a class="kr" href="portfolio.html">프로젝트</a>
+      <a class="kr" href="#follow">채널</a>
+      <a class="kr" href="#contact">연락</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   </div>
 </header>
 
@@ -112,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <h1 translate="no">ALWAYS <span>ON.</span></h1>
       <p class="tag" translate="no">One name. Infinite possibilities.</p>
       <p class="tag-kr">하나의 이름, 무한한 가능성.</p>
-      <a class="cta" href="portfolio.html">Explore more <b aria-hidden="true">→</b></a>
+      <a class="cta" href="#products">Explore more <b aria-hidden="true">→</b></a>
     </div>
     <div class="verbs mono" aria-hidden="true"><div class="wrap"><span>Think · Build · Create · Expand</span><span>Seoul, KR</span><span>Est. 2026</span></div></div>
   </section>
@@ -124,9 +203,93 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <figure class="board">
         <img src="hon-brand-identity.webp" width="1400" height="788" loading="lazy" decoding="async" alt="H:ON 브랜드 아이덴티티 보드: H:ON 로고와 ALWAYS ON. 슬로건, 로고 변형, 색상 팔레트, 웹사이트·모바일 화면, 명함, 앱 아이콘, 후드티, 텀블러, 매장 사인 적용 예시">
       </figure>
-      <div class="next">
-        <p>직접 만든 프로젝트와 지금 하는 일은 다음 페이지에 있어요.</p>
-        <a class="cta kr" href="portfolio.html">프로젝트 보기 <b aria-hidden="true">→</b></a>
+    </div>
+  </section>
+
+  <section class="sec" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="label mono"><span>01 / Products</span><span translate="no">by H:ON</span></div>
+      <h2 id="products-title">이름은 각자,<br><span>기준은 하나.</span></h2>
+      <p class="lead">제품은 저마다의 이름으로 나와요. H:ON은 그 뒤에서 만든 사람의 이름으로 함께해요.</p>
+      <div class="products">
+        <article class="product">
+          <div class="top"><span class="mono">Game</span><span class="badge live">출시 준비 중</span></div>
+          <h3>별의 조각<br>일식의 전설</h3>
+          <p class="kind">2D 픽셀 RPG · 1부 7챕터</p>
+          <p class="desc">구글 플레이에 무료로 먼저 공개해요. 반응이 좋으면 이야기는 2부로 이어져요.</p>
+          <span class="byline" translate="no">by H<i>:</i>ON</span>
+        </article>
+        <article class="product">
+          <div class="top"><span class="mono">App</span><span class="badge">다듬는 중</span></div>
+          <h3 translate="no">FlowShorts</h3>
+          <p class="kind">AI 쇼츠 편집 웹앱</p>
+          <p class="desc">글을 붙여넣으면 대본, 장면, 음성, 자막을 만들어 쇼츠로 뽑아요. 사람이 편집한 수준이 되면 유료 웹앱으로 열어요.</p>
+          <span class="byline" translate="no">by H<i>:</i>ON</span>
+        </article>
+        <article class="product">
+          <div class="top"><span class="mono">Apparel</span><span class="badge">나중에</span></div>
+          <h3 translate="no">H:ON Apparel</h3>
+          <p class="kind">의류 · 굿즈</p>
+          <p class="desc">블랙과 실버, 콜론 하나. 브랜드가 자리 잡으면 H:ON 이름 그대로 입을 수 있게 만들어요.</p>
+          <span class="byline" translate="no">H<i>:</i>ON</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <div class="label mono"><span>02 / Roadmap</span><span>Step by step</span></div>
+      <h2 id="roadmap-title">한 번에 하나씩,<br><span>순서대로.</span></h2>
+      <p class="lead">출시를 먼저 하고, 반응을 보고, 그다음을 키워요. 지금 어디쯤인지 그대로 적어 둘게요.</p>
+      <ol class="road">
+        <li class="on"><span class="step mono">Now</span><strong>브랜드와 채널 열기</strong><p>사이트, 인스타그램, 유튜브를 열고 개발 과정을 기록해요.</p></li>
+        <li><span class="step mono">Next</span><strong>별의 조각 비공개 테스트</strong><p>테스터 12명 이상과 14일 동안 함께 플레이해요.</p></li>
+        <li><span class="step mono">Then</span><strong>구글 플레이 무료 출시</strong><p>별의 조각 1부를 누구나 받을 수 있게 열어요.</p></li>
+        <li><span class="step mono">Later</span><strong>2부 · FlowShorts · 의류</strong><p>반응에 따라 2부를 유료로 내고, FlowShorts와 H:ON 의류로 넓혀요.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tester" id="tester" aria-labelledby="tester-title">
+    <div class="wrap">
+      <div class="label mono"><span>03 / Closed Test</span><span>Testers wanted</span></div>
+      <div class="tester-grid">
+        <div>
+          <h2 id="tester-title">별의 조각을<br><span>먼저 해 볼 사람을 찾아요.</span></h2>
+          <a class="cta kr" href="mailto:hwanseo0716@gmail.com?subject=%5B%EB%B3%84%EC%9D%98%20%EC%A1%B0%EA%B0%81%5D%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%B3%84%EC%9D%98%20%EC%A1%B0%EA%B0%81%20%EB%B9%84%EA%B3%B5%EA%B0%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%20%EC%B0%B8%EC%97%AC%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94.%0A%0A%EA%B5%AC%EA%B8%80%20%EA%B3%84%EC%A0%95%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%20%0A%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%ED%8F%B0%20%EA%B8%B0%EC%A2%85%3A%20">테스터 신청하기 <b aria-hidden="true">→</b></a>
+          <p class="small">메일을 보내 주시면 테스트 링크를 보내 드려요.</p>
+        </div>
+        <ul class="checks">
+          <li><span>01</span>안드로이드 휴대폰이 있으면 돼요</li>
+          <li><span>02</span>구글 계정 이메일을 알려 주세요</li>
+          <li><span>03</span>14일 동안 앱을 지우지 말고 가끔 플레이해 주세요</li>
+          <li><span>04</span>불편했던 점을 한 줄이라도 알려 주시면 큰 힘이 돼요</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="follow" aria-labelledby="follow-title">
+    <div class="wrap">
+      <div class="label mono"><span>04 / Follow the build</span><span>3–5× a week</span></div>
+      <h2 id="follow-title">만드는 과정을<br><span>그대로 보여줄게요.</span></h2>
+      <p class="lead">게임과 앱을 만드는 과정을 숏폼으로 일주일에 3~5번 올려요.</p>
+      <div class="channels">
+        <div class="channel soon" aria-disabled="true"><b translate="no">Instagram</b><span>곧 열려요</span></div>
+        <div class="channel soon" aria-disabled="true"><b translate="no">YouTube</b><span>곧 열려요</span></div>
+        <a class="channel" href="https://github.com/t01040588614-source" target="_blank" rel="noopener"><b translate="no">GitHub</b><span>코드 보기 ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="label mono"><span>05 / Contact</span><span translate="no">Always on</span></div>
+      <h2 id="contact-title">함께 만들 것이 있다면,<br><span>편하게 연락 주세요.</span></h2>
+      <div class="contact-row">
+        <a class="mail" href="mailto:hwanseo0716@gmail.com"><span translate="no">hwanseo0716@gmail.com</span><b aria-hidden="true">↗</b></a>
+        <a class="cta kr" href="portfolio.html">만든 것들 보기 <b aria-hidden="true">→</b></a>
       </div>
     </div>
   </section>
@@ -138,5 +301,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <span class="mono">© 2026 H:ON · Always On.</span>
   </div>
 </footer>
+<script>
+(() => {
+  const nav = document.getElementById('site-nav');
+  const btn = document.querySelector('.menu-toggle');
+  const set = (open) => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
