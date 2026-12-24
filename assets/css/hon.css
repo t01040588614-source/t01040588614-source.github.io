@@ -10,7 +10,7 @@
   /* 글꼴 */
   --sans:"Manrope","Pretendard",system-ui,sans-serif;
   --kr:"Pretendard","Manrope",system-ui,sans-serif;
-  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"DM Mono","Pretendard",ui-monospace,SFMono-Regular,Menlo,monospace;
   /* 크기 */
   --pad:clamp(20px,5vw,64px); --max:1240px; --header:72px; --r:2px;
   --sec:clamp(80px,11vh,136px);
