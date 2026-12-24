@@ -1,0 +1,21 @@
+/* =========================================================
+   문서 페이지 (개인정보처리방침 등) 전용 스타일
+   ========================================================= */
+.doc{max-width:calc(800px + var(--pad)*2);padding-top:calc(var(--header) + clamp(28px,5vh,56px));padding-bottom:clamp(64px,10vh,112px)}
+.doc .back{margin-bottom:12px}
+.doc h1{margin:8px 0 8px;font:500 clamp(32px,5vw,52px)/1.15 var(--kr);letter-spacing:-.035em}
+.doc .meta{color:var(--muted);margin:0 0 40px;font-size:14px}
+.doc .muted:empty{display:none}
+.doc h2{margin:48px 0 14px;padding-top:24px;border-top:1px solid var(--line);font:500 20px/1.4 var(--kr)}
+.doc p,.doc li{color:var(--body)}
+.doc strong{color:var(--white);font-weight:600}
+.doc a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.doc a:hover{text-decoration-color:var(--white)}
+.doc .back{text-decoration:none}
+.doc ul{padding-left:20px}
+.doc li{margin:6px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r)}
+.doc table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.doc th,.doc td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:0}
+.doc th{color:var(--silver);font-weight:500;font-size:13px;background:var(--carbon)}

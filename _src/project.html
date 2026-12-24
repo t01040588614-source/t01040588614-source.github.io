@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+{{> head}}
+<link rel="stylesheet" href="assets/css/detail.css">
+</head>
+<body class="detail">
+{{> header}}
+
+<!-- 예전 주소(project.html?id=아이디)와 아직 빌드하지 않은 새 프로젝트를 위한 페이지예요. 빌드된 페이지가 있으면 그쪽으로 옮겨요. -->
+<main id="detail">
+  <section class="nf"><div class="wrap">
+    <span class="mono">Projects</span>
+    <h1>프로젝트 페이지</h1>
+    <div class="acts">{{projectLinks}}</div>
+  </div></section>
+</main>
+
+{{> footer}}
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), id = q.get("id");
+    var built = {{builtJson}};
+    if (id && built.indexOf(id) >= 0) location.replace(id + ".html" + (q.get("lang") === "en" ? "?lang=en" : "") + location.hash);
+  } catch (e) {}
+})();
+</script>
+{{> scripts}}
+</body>
+</html>

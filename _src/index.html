@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+{{> head}}
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="preload" as="image" href="assets/img/ss-key.webp" fetchpriority="high">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="home">
+{{> header}}
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-in">
+        <p class="mark" aria-hidden="true" translate="no"><span>H</span><span class="colon"><i></i><i></i></span><span>ON</span></p>
+        <div class="hero-copy">
+          <span class="mono" data-i18n="hero.eyebrow">{{t:hero.eyebrow}}</span>
+          <h1 id="hero-title" data-i18n="hero.title">{{t:hero.title}}</h1>
+          <p class="lead" data-i18n="hero.lead">{{t:hero.lead}}</p>
+          <div class="acts"><a class="btn" href="#games"><span data-i18n="hero.cta1">{{t:hero.cta1}}</span> <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#software" data-i18n="hero.cta2">{{t:hero.cta2}}</a></div>
+        </div>
+      </div>
+      <div class="now"><span class="mono" id="now-h" data-i18n="hero.now">{{t:hero.now}}</span><ul id="now-list" aria-labelledby="now-h">{{now}}</ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="games" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="mono" data-i18n="games.label">{{t:games.label}}</span><h2 id="games-title" data-i18n="games.title">{{t:games.title}}</h2></div>
+        <p data-i18n="games.lead">{{t:games.lead}}</p>
+      </div>
+      <div id="game-list">{{games}}</div>
+
+      <div class="tester rv" id="tester">
+        <div>
+          <span class="mono" data-i18n="tester.label">{{t:tester.label}}</span>
+          <h3 data-i18n="tester.title">{{t:tester.title}}</h3>
+          <h4 data-i18n="tester.how">{{t:tester.how}}</h4>
+          <ol class="steps">
+            <li data-i18n="tester.step1">{{t:tester.step1}}</li>
+            <li data-i18n="tester.step2">{{t:tester.step2}}</li>
+            <li data-i18n="tester.step3">{{t:tester.step3}}</li>
+          </ol>
+          <div class="acts">
+            <a class="btn" data-tester href="{{testerMail}}"><span data-i18n="tester.btn">{{t:tester.btn}}</span> <span aria-hidden="true">→</span></a>
+            <button class="btn ghost" type="button" data-tester-copy data-copy="{{testerForm}}" data-i18n="contact.copyform">{{t:contact.copyform}}</button>
+          </div>
+          <p class="mailline"><b data-mail-text translate="no">{{email}}</b><button class="btn ghost sm" type="button" data-copy-mail data-copy="{{email}}" data-i18n="contact.copy">{{t:contact.copy}}</button></p>
+        </div>
+        <div>
+          <h4 data-i18n="tester.need">{{t:tester.need}}</h4>
+          <ul class="checks">
+            <li data-i18n="tester.1">{{t:tester.1}}</li>
+            <li data-i18n="tester.2">{{t:tester.2}}</li>
+            <li data-i18n="tester.3">{{t:tester.3}}</li>
+            <li data-i18n="tester.4">{{t:tester.4}}</li>
+          </ul>
+          <p class="note"><span data-i18n="tester.min">{{t:tester.min}}</span> <a href="privacy.html" data-inhref="privacy.html" data-i18n="foot.privacy">{{t:foot.privacy}}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="software" aria-labelledby="software-title">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="mono" data-i18n="software.label">{{t:software.label}}</span><h2 id="software-title" data-i18n="software.title">{{t:software.title}}</h2></div>
+        <p data-i18n="software.lead">{{t:software.lead}}</p>
+      </div>
+      <div id="software-list">{{software}}</div>
+      <aside class="offer rv" aria-labelledby="offer-h">
+        <h3 id="offer-h" data-i18n="software.offer.title">{{t:software.offer.title}}</h3>
+        <ul><li data-i18n="software.offer.1">{{t:software.offer.1}}</li><li data-i18n="software.offer.2">{{t:software.offer.2}}</li><li data-i18n="software.offer.3">{{t:software.offer.3}}</li><li data-i18n="software.offer.4">{{t:software.offer.4}}</li></ul>
+        <a class="btn ghost" href="#contact" data-i18n="software.offer.cta">{{t:software.offer.cta}}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="mono" data-i18n="studio.label">{{t:studio.label}}</span><h2 id="studio-title" data-i18n="studio.title" translate="no">{{t:studio.title}}</h2></div>
+        <p data-i18n="studio.lead">{{t:studio.lead}}</p>
+      </div>
+      <div class="studio">
+        <div class="rv">
+          <p class="statement" data-i18n="studio.statement">{{t:studio.statement}}</p>
+          <ul class="principles">
+            <li><b>Curiosity</b><span data-i18n="p.1">{{t:p.1}}</span></li>
+            <li><b>Execution</b><span data-i18n="p.2">{{t:p.2}}</span></li>
+            <li><b>Independence</b><span data-i18n="p.3">{{t:p.3}}</span></li>
+            <li><b>Evolution</b><span data-i18n="p.4">{{t:p.4}}</span></li>
+            <li><b>Integrity</b><span data-i18n="p.5">{{t:p.5}}</span></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <figure><img src="hon-brand-identity.webp" width="1400" height="788" loading="lazy" decoding="async" alt="H:ON brand identity board — logo, colors, type and applications"></figure>
+          <div class="road">
+            <h3 data-i18n="road.title">{{t:road.title}}</h3>
+            <ol>
+              <li><span class="k">Now</span><div><b data-i18n="road.now.t">{{t:road.now.t}}</b><p data-i18n="road.now.d">{{t:road.now.d}}</p></div></li>
+              <li><span class="k">Next</span><div><b data-i18n="road.next.t">{{t:road.next.t}}</b><p data-i18n="road.next.d">{{t:road.next.d}}</p></div></li>
+              <li><span class="k">Later</span><div><b data-i18n="road.later.t">{{t:road.later.t}}</b><p data-i18n="road.later.d">{{t:road.later.d}}</p></div></li>
+              <li class="future"><span class="k">Future</span><div><b data-i18n="road.future.t">{{t:road.future.t}}</b><p data-i18n="road.future.d">{{t:road.future.d}}</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="devlog" aria-labelledby="devlog-title">
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="mono" data-i18n="devlog.label">{{t:devlog.label}}</span><h2 id="devlog-title" data-i18n="devlog.title">{{t:devlog.title}}</h2></div>
+        <p data-i18n="devlog.lead">{{t:devlog.lead}}</p>
+      </div>
+      <ol class="log" id="devlog-list">{{devlog}}</ol>
+      <noscript><style>.log li.more{display:grid}</style></noscript>
+      <button class="btn ghost" type="button" id="devlog-more" aria-controls="devlog-list" aria-expanded="false" hidden>{{t:devlog.more}}</button>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-title" data-last>
+    <div class="wrap">
+      <div class="head rv">
+        <div><span class="mono" data-i18n="contact.label">{{t:contact.label}}</span><h2 id="contact-title" data-i18n="contact.title">{{t:contact.title}}</h2></div>
+        <p data-i18n="contact.lead">{{t:contact.lead}}</p>
+      </div>
+      <div class="contact-top rv">
+        <div>
+          <a class="mail" data-mail href="mailto:{{email}}"><span data-mail-text translate="no">{{email}}</span><span aria-hidden="true">↗</span></a>
+          <div class="acts"><button class="btn ghost" type="button" data-copy-mail data-copy="{{email}}" data-i18n="contact.copy">{{t:contact.copy}}</button></div>
+        </div>
+        <div class="channels" id="channels">{{channels}}</div>
+      </div>
+      <div class="kinds rv">
+        <h3 data-i18n="contact.kinds">{{t:contact.kinds}}</h3>
+        <ul class="inq" id="inquiries">{{inquiries}}</ul>
+        <p class="muted"><span data-i18n="contact.how">{{t:contact.how}}</span> <span data-i18n="contact.privacy">{{t:contact.privacy}}</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+{{> scripts}}
+</body>
+</html>
